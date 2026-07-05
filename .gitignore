@@ -1,0 +1,42 @@
+# File yang diabaikan oleh Git
+
+# Uploads (file yang diupload user)
+uploads/buku/*
+uploads/anggota/*
+!uploads/buku/index.php
+!uploads/anggota/index.php
+!uploads/index.php
+
+# Konfigurasi lokal (jika ada)
+config/local.php
+
+# Log files
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Environment files
+.env
+.env.local
+
+# Database backup
+*.sql.bak
+backup_*.sql
+

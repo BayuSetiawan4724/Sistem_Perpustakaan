@@ -1,0 +1,414 @@
+/**
+ * CSS untuk Halaman Anggota
+ * Styling khusus untuk dashboard anggota
+ */
+
+/* Header Anggota */
+.header-anggota {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: var(--spacing-md) 0;
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.header-anggota::before,
+.header-anggota::after {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+.header-anggota .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.header-anggota .logo h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.header-anggota .nav-menu {
+    display: flex;
+    gap: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.header-anggota .nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.header-anggota .nav-link:hover,
+.header-anggota .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.header-anggota .header-actions {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+.header-anggota .header-actions * {
+    pointer-events: auto !important;
+}
+
+.header-anggota .auth-buttons,
+.header-anggota #auth-buttons-container {
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 9999 !important;
+}
+
+.header-anggota .auth-link-login,
+.header-anggota .auth-link-register,
+.header-anggota #btn-login,
+.header-anggota #btn-register {
+    pointer-events: auto !important;
+    position: relative !important;
+    z-index: 10000 !important;
+    cursor: pointer !important;
+}
+
+/* Pastikan tidak ada elemen yang menutupi */
+.header-anggota * {
+    pointer-events: auto;
+}
+
+.header-anggota .header-content {
+    pointer-events: none;
+}
+
+.header-anggota .header-content > * {
+    pointer-events: auto;
+}
+
+.header-anggota .auth-buttons {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+    position: relative;
+    z-index: 1000;
+}
+
+.header-anggota .auth-buttons .btn,
+.header-anggota .auth-buttons button,
+.header-anggota .auth-buttons .auth-btn-login,
+.header-anggota .auth-buttons .auth-btn-register {
+    color: white !important;
+    text-decoration: none !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    cursor: pointer !important;
+    display: inline-block !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    pointer-events: auto !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    user-select: none !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+}
+
+.header-anggota .auth-buttons .btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.header-anggota .auth-buttons .btn-primary,
+.header-anggota .auth-buttons .auth-btn-login {
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.header-anggota .auth-buttons .btn-primary:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.header-anggota .auth-buttons .btn-secondary,
+.header-anggota .auth-buttons .auth-btn-register {
+    background-color: transparent !important;
+}
+
+.header-anggota .auth-buttons .btn-secondary:hover,
+.header-anggota .auth-buttons .auth-btn-register:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.header-anggota .user-menu {
+    position: relative;
+}
+
+.header-anggota .user-name {
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: block;
+    color: white;
+}
+
+.header-anggota .user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    min-width: 150px;
+    padding: var(--spacing-xs);
+    margin-top: var(--spacing-xs);
+    display: none !important;
+    z-index: 100;
+}
+
+.header-anggota .user-dropdown.show {
+    display: block !important; /* Gunakan !important jika ada aturan lain yang menimpanya */
+}
+
+.header-anggota .user-dropdown a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.3s ease;
+}
+
+.header-anggota .user-dropdown a:hover {
+    background-color: var(--bg-color);
+}
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    margin-bottom: var(--spacing-lg);
+}
+
+.welcome-section h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+.welcome-section p {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+}
+
+/* Search Form */
+.search-form {
+    margin-bottom: var(--spacing-md);
+}
+
+.search-form .form-row {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: flex-end;
+}
+
+.search-form .form-group {
+    margin-bottom: 0;
+}
+
+/* Book Grid */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.book-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.book-cover {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.book-placeholder {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 500;
+}
+
+.book-info {
+    padding: var(--spacing-md);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-info h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-author,
+.book-category,
+.book-stock {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.book-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: auto;
+    margin-bottom: var(--spacing-sm);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-actions {
+    display: flex;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-sm);
+    flex-wrap: wrap;
+}
+
+.book-actions .btn {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* Footer untuk Anggota */
+.footer {
+    background-color: var(--text-primary);
+    color: white;
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-xl);
+    text-align: center;
+}
+
+.footer .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.footer p {
+    margin: 0;
+    color: white;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    font-size: 1.25rem;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-anggota .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .header-anggota .nav-menu {
+        width: 100%;
+        flex-direction: column;
+    }
+    
+    .header-anggota .auth-buttons {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .header-anggota .auth-buttons .btn {
+        flex: 1;
+    }
+    
+    .welcome-section h1 {
+        font-size: 2rem;
+    }
+    
+    .welcome-section p {
+        font-size: 1rem;
+    }
+    
+    .book-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: var(--spacing-sm);
+    }
+    
+    .book-cover {
+        height: 250px;
+    }
+    
+    .search-form .form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
